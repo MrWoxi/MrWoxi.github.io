@@ -19,6 +19,7 @@ header span{font-size:15px}
 #lead,#projects{margin:0 var(--pad)}
 .tile{display:block;position:relative;overflow:hidden;background:#272727;aspect-ratio:16/9;width:100%}
 .tile img{height:100%}
+.tile[data-play="02"] img{object-position:76% 50%;scale:1.16;transform-origin:50% 80%}
 .play{display:inline-flex;align-items:center;justify-content:center;gap:12px}
 .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(15,15,16,.85);color:white;border-radius:50%;width:clamp(44px,5.6vw,82px);aspect-ratio:1;font-size:clamp(19px,2vw,34px)}
 .play svg{margin-left:6%}
@@ -82,3 +83,7 @@ video,#surface{width:100%;height:100%;position:absolute;inset:0}
  #duration{display:none}
  .playerTop{font-size:14px}
 }
+
+#loading{position:absolute;width:38px;height:38px;border:3px solid #ffffff55;border-top-color:white;border-radius:50%;pointer-events:none;filter:drop-shadow(0 1px 3px #0008);animation:buffering .85s linear infinite}
+@keyframes buffering{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#loading{animation:none}}

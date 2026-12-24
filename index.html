@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MrWoxi · Unity и VFX</title>
 <meta name="description" content="Игровые механики, шейдеры и визуальные эффекты в Unity. ClearWorld, Spellvox, Settle и другие работы MrWoxi.">
+<link rel="preload" as="image" href="posters/27.jpg?v=3" fetchpriority="high">
 <link rel="stylesheet" href="font.css">
-<link rel="stylesheet" href="site.css">
-<script defer src="clips.js"></script>
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="site.css?v=3">
+<script defer src="clips.js?v=3"></script>
+<script defer src="site.js?v=4"></script>
 </head>
 <body>
 <header>
@@ -19,7 +20,7 @@
 <main>
 <section id="lead" aria-label="Избранное"></section>
 <section id="projects">
-  <div class="section-head"><h2>Все работы</h2><span>26 видео</span></div>
+  <div class="section-head"><h2>Все работы</h2><span>28 видео</span></div>
   <nav id="categories" aria-label="Проекты"></nav>
   <div id="films"></div>
 </section>
@@ -29,6 +30,7 @@
   <div class="playerTop"><strong id="caption"></strong><button id="close" type="button" aria-label="Закрыть">×</button></div>
   <div class="stage">
     <video playsinline preload="none" disablepictureinpicture></video>
+    <span id="loading" role="status" aria-label="Загрузка видео" hidden></span>
     <button id="surface" aria-label="Пауза"></button>
     <div class="controls">
       <button id="toggle" aria-label="Пауза">Ⅱ</button>

@@ -97,10 +97,12 @@ function warmOne(id){
    clearTimeout(timer)
    v.removeEventListener('loadeddata',done)
    v.removeEventListener('error',done)
+   v.removeEventListener('emptied',done)
    resolve()
   }
   v.addEventListener('loadeddata',done)
   v.addEventListener('error',done)
+  v.addEventListener('emptied',done)
  })
 }
 async function warmFeatured(){
@@ -110,7 +112,7 @@ async function warmFeatured(){
   while(pending.length && canPrepare()){
    const bounds=hero.getBoundingClientRect()
    if(bounds.bottom<=0 || bounds.top>=innerHeight)break
-   const count=pending[0]===featured[0]?1:2
+   const count=pending[0]===featured[0] || matchMedia('(pointer: coarse)').matches?1:2
    await Promise.all(pending.splice(0,count).map(warmOne))
   }
  }finally{
@@ -196,6 +198,14 @@ document.addEventListener('click',e=>{
  const next=prepared.get(c.id) || video.cloneNode(false)
  prepared.delete(c.id)
  if(preview===c.id)preview=null
+ // Free network slots for the selected clip. Keep completed preloads.
+ for(const [id,v] of prepared){
+  if(v.readyState>=2 && v.networkState!==v.NETWORK_LOADING)continue
+  prepared.delete(id)
+  if(preview===id)preview=null
+  release(v)
+  if(featured.includes(id) && !pending.includes(id))pending.push(id)
+ }
  next.muted=video.muted
  video.replaceWith(next)
  video=next
